@@ -1,0 +1,48 @@
+.monloading{text-align:center}
+.montitle,.monwhen,.barrow,.mondates,.moncompare,.advice{display:flex;align-items:center;gap:10px}
+.montitle,.monwhen,.mondates{flex-wrap:wrap}
+.monwhen{margin-top:9px;font-size:12.5px;color:#65728a}
+.monwhen span{border-left:1px solid var(--line);padding-left:11px}
+.monsummary .outline{width:auto;padding:0 12px}
+.monsummary .closed{color:#108574;background:#e4f8f1}
+.montitle h2{font-size:18px}
+.montitle .tag{padding:4px 9px;font-size:12px}
+.barrow,.mondates,.moncompare{justify-content:space-between}
+.barrow{margin:19px 0 7px;color:#768098;font-size:12px}
+.barrow b{font-weight:550;color:var(--ink)}
+.progress{height:7px;background:#edf0f9;border-radius:8px;overflow:hidden}
+.progress i{display:block;border-radius:8px;min-width:4px;height:100%;background:var(--blue)}
+.advice{color:#455377;background:#f3f5ff;padding:11px 14px;border-radius:7px;line-height:1.65;font-size:13px;margin-top:16px}
+.advice svg{color:var(--blue)}
+.monsummary .notice{margin:10px 0 0}
+.mondates{margin:5px 0 -4px}
+.mondates h2{margin-bottom:5px}
+.moncompare{font-size:12px;line-height:1.5;gap:4px;flex-wrap:wrap}
+.moncards .metricvalue{font-size:clamp(23px,2vw,31px);margin-bottom:10px}
+.moncards .metricvalue small{letter-spacing:0}
+.monfoot{font-size:12px;color:#737e94;margin-top:-7px}
+.monchart .legend span{margin-left:auto;color:#7d879b}
+.monbars{display:grid;min-width:600px;grid-template-columns:repeat(7,1fr);padding:0 0 4px;text-align:center}
+.duobars{height:125px;display:flex;align-items:flex-end;justify-content:center;gap:4px;border-bottom:1px solid var(--line);margin-bottom:9px;background:repeating-linear-gradient(to top,transparent 0 48px,#eff2f7 49px,transparent 50px)}
+.duobars>div{min-width:36px;display:flex;flex-direction:column;align-items:center;gap:6px;width:30%;font-size:11px;color:#69758a}
+.duobars i{width:64%;max-width:28px;display:block;border-radius:4px 4px 0 0}
+.beforebar{background:#c3cafa}
+.afterbar{background:var(--blue)}
+.duobars .partial{background:repeating-linear-gradient(-45deg,#5158de 0 4px,#7d85f7 4px 7px)}
+.daypair:hover{background:#f9faff}
+.monstats td.change{color:#4959c4}
+.monstats td{padding-block:11px}
+.monstats tr:nth-child(10) td,.monstats tr:nth-child(19) td{border-top:2px solid var(--line)}
+@media(max-width:720px){.montitle h2{font-size:15px}.monwhen span{border:0;padding:0}.monchart .legend{flex-wrap:wrap}.monchart .legend span{margin:8px 0 0;flex-basis:100%}.monchart .seg button{padding-inline:6px}.moncards .metricvalue{font-size:20px}.moncards .label{font-size:11.5px}.moncards .tag{display:none}.moncompare{display:grid;gap:0}.monfoot,.mondates small{line-height:1.65}.barrow{flex-wrap:wrap}.mondates div:first-child{width:100%}}
+.monfilters{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.monfilters .seg button{padding-inline:9px}
+@media(max-width:565px){.monfilters{gap:5px}.monfilters .seg button{font-size:11.5px;padding-inline:6px}}
+.mondates .monfilters .seg{width:fit-content}
+.monintro{padding:32px}
+.monintro p{margin:14px 0 22px;line-height:1.95;color:#566783}
+.monstart{background:var(--blue);color:#fff;font-weight:600;padding:11px 21px;border-radius:9px}
+.monstart:hover{background:#434eda;color:#fff}
+.monfield{display:grid;gap:8px;max-width:380px;margin-top:18px;font-weight:600}
+.monfield input{font:inherit;font-weight:400;padding:10px 13px;border:1px solid #d6deef;border-radius:8px;color:inherit;width:100%;background:#fff}
+#monerror{color:#b02a36;margin:12px 0}
+.monhist{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid #e5eaf4;font-size:14px}

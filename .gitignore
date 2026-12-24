@@ -1,0 +1,16 @@
+# Dashboard state and exports
+/data/
+/experiment.json
+*.jsonl
+*.jsonl.zst
+*.sqlite*
+*.csv
+*.log
+*.tmp
+*.bak
+.codex/
+.env*
+config.toml
+node_modules/
+Thumbs.db
+.DS_Store
