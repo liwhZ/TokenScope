@@ -5,28 +5,40 @@
 > **当前仅支持 Windows，仅读取当前用户默认的 `%USERPROFILE%\.codex`。**
 > 看板不跟随自定义 `CODEX_HOME`，暂不支持 WSL、macOS、Linux、其他 Windows 账户目录或仅保存在云端的会话。运行期间无需 GitHub 账号或 API Key。
 
-## 快速部署
+## Windows 一键启动
 
-1. 安装 [Node.js 24 LTS](https://nodejs.org/en/download)，确保新开的 PowerShell 能运行 `node -v`。分词器已随项目提供，无需 `npm install`。
-2. [下载 ZIP](https://github.com/liwhZ/TokenScope/archive/refs/heads/main.zip)，完整解压到有写入权限的本地目录。也可运行 `git clone https://github.com/liwhZ/TokenScope.git`。
-3. 双击 **启动看板.cmd**。浏览器会打开 [本地看板](http://127.0.0.1:49231/)。首次索引大文件需要一些时间，页面约每 3 秒检查一次变化。
-4. 关闭浏览器后服务仍在运行。双击 **停止看板.cmd** 可退出服务，电脑重启后需要再次启动。
+打开 **PowerShell**，复制下面整行并按回车。无需管理员权限，无需单独安装 Node.js、npm 或 Git。
 
-看不到会话时，先检查 `%USERPROFILE%\.codex\sessions` 或 `archived_sessions` 下是否有 `.jsonl` 或 `.jsonl.zst` 日志。用量要等 Codex 写入记录后才出现。
+```powershell
+irm https://raw.githubusercontent.com/liwhZ/TokenScope/v1.0.0/install.ps1 | iex
+```
+
+这条命令会下载并执行 [v1.0.0 安装脚本](https://github.com/liwhZ/TokenScope/blob/v1.0.0/install.ps1)。请确认信任该仓库再运行。脚本自动识别 Windows x64 或 ARM64，下载对应的便携包，核对 SHA-256，解压到 `%LOCALAPPDATA%\TokenScope`，然后在浏览器打开 [本地看板](http://127.0.0.1:49231/)。包内自带 Node.js 运行时，不修改系统 PATH。首次索引可能需要一些时间。
+
+- **再次打开**　重复运行命令即可复用同一版本。也可以按 Win + R，输入 `%LOCALAPPDATA%\TokenScope`，双击 **启动看板.cmd**。
+- **停止服务**　关闭网页不会停止后台服务。双击同目录的 **停止看板.cmd**。电脑重启后需手动再次启动。
+- **卸载**　先停服，按需备份目录内的 `data`，再删除 TokenScope 程序目录。请保留自己的 `.codex`。
+- **没有数据**　确认默认目录下的 `sessions` 或 `archived_sessions` 有 `.jsonl` 或 `.jsonl.zst` 日志。页面约每 3 秒检查变化，用量要等 Codex 写入记录后才会出现。
+
+### 手动下载与故障排查
+
+无法访问脚本或希望先检查文件时，下载 [Windows x64 便携包](https://github.com/liwhZ/TokenScope/releases/download/v1.0.0/TokenScope-windows-x64.zip) 或 [Windows ARM64 便携包](https://github.com/liwhZ/TokenScope/releases/download/v1.0.0/TokenScope-windows-arm64.zip)，完整解压到有写入权限的本地目录，双击 **启动看板.cmd**。校验值见 [Releases](https://github.com/liwhZ/TokenScope/releases/tag/v1.0.0)。GitHub 的 **Code → Download ZIP** 是源码包，需要自行安装 [Node.js 24 或更高版本](https://nodejs.org/en/download)。
 
 <details>
-<summary>端口被占用，或希望在 PowerShell 启停</summary>
+<summary>端口 49231 已被占用，或已有旧版本</summary>
 
-在解压后的项目目录打开 PowerShell，使用同一个端口启动和停止。使用默认端口时可跳过第一行。
+若已有其他版本正在运行，请先停止原服务。安装脚本遇到不同版本或非空的未知目录时会停止，避免覆盖现有文件。旧版用户迁移前请先备份跟踪数据。
+
+也可在便携包目录打开 PowerShell，将端口改为 49232。用同一端口执行启动和停止命令。
 
 ```powershell
 $env:TOKENSCOPE_PORT = '49232'
-node .\launcher.cjs
+.\runtime\node.exe .\launcher.cjs
 # 使用完毕后执行
-node .\launcher.cjs --stop
+.\runtime\node.exe .\launcher.cjs --stop
 ```
 
-启动失败时可运行 `node .\server.cjs` 查看错误，按 Ctrl+C 退出。
+启动失败时可运行 `.\runtime\node.exe .\server.cjs` 查看错误，按 Ctrl+C 退出。
 
 </details>
 
@@ -69,3 +81,4 @@ node .\launcher.cjs --stop
 - **来源占比为估算。** 新增文本按可见内容计算，包含工具参数、返回、AGENTS.md、技能等。媒体和不可见指令未分词，长文本会抽样。工具返回占比高不等于它占全部输入或费用的同等比例。日志文本超过设置值也不能单独证明截断失效。
 - **数据留在本机。** 服务只监听 `127.0.0.1`，读取本机日志，可能从 `session_index.jsonl` 和 `state_*.sqlite` 补充标题。请勿开放端口或转发到公网。预览可能含敏感信息，遮盖有限。分享截图、CSV 或提交改动前请检查，勿上传个人日志、配置及 `data/`。
 - **本地分词。** 使用 [@dqbd/tiktoken 1.0.22](https://www.npmjs.com/package/@dqbd/tiktoken/v/1.0.22) 的 lite 运行时和 `o200k_base`，见[第三方许可](tokenizer/LICENSE)。运行 `node --test` 可验证预算、记录切换和统计边界。
+- **便携包。** 包含 [Node.js v24.24.0 官方 Windows 运行时](https://nodejs.org/dist/v24.24.0/) 和随附的 untime/LICENSE。打包脚本见 [tools/build-portable.ps1](https://github.com/liwhZ/TokenScope/blob/v1.0.0/tools/build-portable.ps1)。

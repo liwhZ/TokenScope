@@ -27,7 +27,7 @@ async function ping(){
    child.unref()
    for(let i=0;i<40&&!s;i++){await new Promise(r=>setTimeout(r,150));s=await ping()}
  }
- if(!s)throw Error('Could not launch. Check Node.js and the local port, or run node server.cjs to diagnose.')
+ if(!s)throw Error('Could not launch. Check port '+port+' or choose a different TOKENSCOPE_PORT.')
  console.log('TokenScope running at '+url)
- if(!process.argv.includes('--no-open'))spawn('rundll32.exe',['url.dll,FileProtocolHandler',url],{windowsHide:true,detached:true,stdio:'ignore'}).unref()
+ if(!process.argv.includes('--no-open')&&process.env.TOKENSCOPE_NO_OPEN!=='1')spawn('rundll32.exe',['url.dll,FileProtocolHandler',url],{windowsHide:true,detached:true,stdio:'ignore'}).unref()
 })().catch(e=>{console.error(e.message);process.exitCode=1})

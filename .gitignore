@@ -1,6 +1,9 @@
 # Dashboard state and exports
 /data/
 /experiment.json
+/runtime/
+/dist/
+/*.zip
 *.jsonl
 *.jsonl.zst
 *.sqlite*
