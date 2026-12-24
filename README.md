@@ -1,6 +1,7 @@
 # TokenScope · Codex 本地用量看板
 
-按项目、会话、提问和模型调用查看输入、缓存、未缓存输入、输出与推理用量。展开工具调用可检查参数、返回内容和来源占比，也可导出 CSV。
+按项目、会话、提问和模型调用查看输入、缓存、未缓存输入、输出与推理用量。并持续监控优化效果，降低token浪费。展开工具调用可检查参数、返回内容和来源占比，也可导出 CSV。
+<img width="2560" height="1270" alt="image" src="https://github.com/user-attachments/assets/f98d427d-f7e1-4321-a87b-0495dfd29309" />
 
 > **当前仅支持 Windows，仅读取当前用户默认的 `%USERPROFILE%\.codex`。**
 > 看板不跟随自定义 `CODEX_HOME`，暂不支持 WSL、macOS、Linux、其他 Windows 账户目录或仅保存在云端的会话。运行期间无需 GitHub 账号或 API Key。
@@ -81,4 +82,5 @@ $env:TOKENSCOPE_PORT = '49232'
 - **来源占比为估算。** 新增文本按可见内容计算，包含工具参数、返回、AGENTS.md、技能等。媒体和不可见指令未分词，长文本会抽样。工具返回占比高不等于它占全部输入或费用的同等比例。日志文本超过设置值也不能单独证明截断失效。
 - **数据留在本机。** 服务只监听 `127.0.0.1`，读取本机日志，可能从 `session_index.jsonl` 和 `state_*.sqlite` 补充标题。请勿开放端口或转发到公网。预览可能含敏感信息，遮盖有限。分享截图、CSV 或提交改动前请检查，勿上传个人日志、配置及 `data/`。
 - **本地分词。** 使用 [@dqbd/tiktoken 1.0.22](https://www.npmjs.com/package/@dqbd/tiktoken/v/1.0.22) 的 lite 运行时和 `o200k_base`，见[第三方许可](tokenizer/LICENSE)。运行 `node --test` 可验证预算、记录切换和统计边界。
-- **便携包。** 包含 [Node.js v24.24.0 官方 Windows 运行时](https://nodejs.org/dist/v24.24.0/) 和随附的 untime/LICENSE。打包脚本见 [tools/build-portable.ps1](https://github.com/liwhZ/TokenScope/blob/v1.0.0/tools/build-portable.ps1)。
+- **便携包。** 包含 [Node.js v24.24.0 官方 Windows 运行时](https://nodejs.org/dist/v24.24.0/) 和随附的 
+untime/LICENSE。打包脚本见 [tools/build-portable.ps1](https://github.com/liwhZ/TokenScope/blob/v1.0.0/tools/build-portable.ps1)。
